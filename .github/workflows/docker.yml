@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - jk_develop
   workflow_dispatch:
 
 env:

@@ -19,6 +19,7 @@
 - Land17 in `CellModelTest` takes the β-adrenergic myofilament inputs `fTnI_PKA` and `fMyBPC_PKA` (new `.fv` keys) and applies them as the mechanics `CBTensionModelLand17` does: Ca50 × (1.45 − 0.45 (1 − fTnI) / (1 − 0.0031)), kws and kuw × (1 + fMyBPC / 2), active tension × (1 + 0.26 fMyBPC). The shipped `Land17.fv` and `Land17Atrial.fv` set the baselines 0.0031 and 0, where the output is unchanged.
 - Tomek and Courtemanche take a new runtime `fTnI_PKA` that scales the Ca_T50 of their dynamic troponin buffer by the same multiplier as Land17 (exactly 1 at the baseline 0.0031). The shipped `.ev` files set 0.0031; a missing key defaults to 0.0031, so older `.ev` files keep their behaviour.
 - `ParameterLoader::getRequiredParameterValue`, which throws on a missing key, and `ParameterLoader::getOptionalParameterValue`, which returns a given default.
+- `ForceModelTest -CaFile <file>`: drives the force model with one beat of Ca_i read from a file (µM, one value per 1 ms), replayed every beat with the file length as period. Unlike `-CaCoppini`, the table repeats instead of holding its last value. Used to drive Land17 with the Brixius atrial transient.
 
 ### Changed
 - Corrected the statement in the manual that two solver classes are available, which no longer held once `ActiveStressEstimator` was added.

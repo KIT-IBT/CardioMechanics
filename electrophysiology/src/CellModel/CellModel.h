@@ -31,7 +31,7 @@ enum StatusPrint {
 };
 enum StretchFunction { SF_VELOCITY, SF_RECT, SF_NONE };
 enum ForceCoupling { TroponinCoupling, CalciumCoupling, CalciumFeedBackCoupling };
-enum CaFunction { CF_Default, CF_Rice, CF_Panerai, CF_Const, CF_Inc, CF_Coppini };
+enum CaFunction { CF_Default, CF_Rice, CF_Panerai, CF_Const, CF_Inc, CF_Coppini, CF_File };
 enum CellSolver { CS_Euler, CS_RK2, CS_RK4 };
 
 //! Class handles single step in clamping protocol
@@ -210,6 +210,26 @@ class CellParameters {
   }  // readClampFile
 
 #endif  // ifdef USE_EMT
+
+#if defined(USE_FMT) && !defined(USE_EMT)
+
+  // Read one beat of Ca_i (uM, one value per 1 ms) from caFile; replayed every beat
+  void readCaFile(char *caFile) {
+    FILE *fp = fopen(caFile, "r");
+
+    if (!fp)
+      throw kaBaseException("Can't open Ca file %s", caFile);
+    extCaTransient.clear();
+    double val;
+    while (fscanf(fp, "%lf", &val) == 1)
+      extCaTransient.push_back(val);
+    fclose(fp);
+    if (extCaTransient.empty())
+      throw kaBaseException("No values in Ca file %s", caFile);
+    cf = CF_File;
+  }  // readCaFile
+
+#endif  // if defined(USE_FMT) && !defined(USE_EMT)
 
   void init(bool verbose, ML_CalcType tinc) {
 #ifdef USE_EMT
@@ -459,6 +479,9 @@ class CellParameters {
       case CF_Coppini:
         Cai = 0.166; // mikroM
         break;
+      case CF_File:
+        Cai = extCaTransient[0];  // mikroM
+        break;
       default:
         Cai = 0.0;
         break;
@@ -489,6 +512,12 @@ class CellParameters {
         case CF_Coppini: {
           unsigned caIndex = round(tb / 0.001);
           caIndex = std::min(caIndex, (unsigned)1000);
+          Cai = extCaTransient[caIndex];
+          break;
+        }
+
+        case CF_File: {
+          unsigned caIndex = (unsigned)round(tb / 0.001) % extCaTransient.size();
           Cai = extCaTransient[caIndex];
           break;
         }

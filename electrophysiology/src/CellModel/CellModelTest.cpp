@@ -83,6 +83,7 @@ int main(int argc, char **argv) {
   EMTVersion.addOption("CaPanerai", "", OT_optional, "", "");
   EMTVersion.addOption("CaCoppini", "", OT_optional, "", "");
   EMTVersion.addOption("CaConst", "<value>", OT_optional, "", "");
+  EMTVersion.addOption("CaFile", "<file>", OT_optional, "", "one beat of Ca_i (uM, 1 ms steps), replayed every beat");
 # else  // ifndef USE_EMT
   EMTVersion.addOption("feedback", "", OT_optional, "false", "");
 # endif  // ifndef USE_EMT
@@ -241,6 +242,8 @@ int main(int argc, char **argv) {
       } else if (!strcasecmp("-CaConst", parg) && (ac+1 < argc) ) {
         actCP->cf      = CF_Const;
         actCP->CaConst = atof(argv[++ac]);
+      } else if (!strcasecmp("-CaFile", parg) && (ac+1 < argc) ) {
+        actCP->readCaFile(argv[++ac]);
       } else if (!strcasecmp("-tCabegin", parg) && (ac+1 < argc) ) {
         actCP->tCabegin = atof(argv[++ac]);
       }

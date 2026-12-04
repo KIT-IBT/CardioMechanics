@@ -92,7 +92,7 @@ void Land17Parameters::Init(const char *initFile) {
   ParameterLoader FPL(initFile, FMT_Land17);
   for (int x = 0; x < vtLast; x++)
     if (P[x].readFromFile)
-      P[x].value = FPL.getParameterValue(P[x].name.c_str(), P[x].readFromFile);
+      P[x].value = FPL.getRequiredParameterValue(P[x].name.c_str());
   Calculate();
 
 #if KADEBUG

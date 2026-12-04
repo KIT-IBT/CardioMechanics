@@ -58,3 +58,12 @@ ML_CalcType ParameterLoader::getParameterValue(const char *desc, bool readFromFi
   }
   return -1;
 }
+
+ML_CalcType ParameterLoader::getRequiredParameterValue(const char *desc) {
+  for (int x = 0; x < cmvCurrentConfig.getnumElements(); x++) {
+    if (!strcmp(desc, cmvCurrentConfig.getconstName(x)))
+      return cmvCurrentConfig.getconstValue(x);
+  }
+  throw kaBaseException("Value for the necessary parameter '%s' not found in parameter file %s",
+                        desc, currentConfigFile.c_str());
+}

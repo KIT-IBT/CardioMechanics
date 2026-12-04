@@ -16,15 +16,22 @@
 - Unit tests for the pure-python tool logic under `tests/python/` (no binaries required).
 - CardioMechanics copies the settings file it was started with next to the results, as `<Export.Prefix>_settings.xml`, so an output directory always records the parameters that produced it. Note that `-parameter` overrides given on the command line are not reflected in the copy.
 - Manual sections covering the inverse problem: the regularized Gauss-Newton formulation and its regularization terms in "Mathematical Model", the `ActiveStressEstimator` settings and the `PointsCtrl` plugin in "Simulation Framework", the `ExtractSurfaceNodesFromVTU` tool and the `CreateTargetSurfaces` script in "Tools", and the target-surface file format in "File Formats".
+- Land17 in `CellModelTest` takes the β-adrenergic myofilament inputs `fTnI_PKA` and `fMyBPC_PKA` (new `.fv` keys) and applies them as the mechanics `CBTensionModelLand17` does: Ca50 × (1.45 − 0.45 (1 − fTnI) / (1 − 0.0031)), kws and kuw × (1 + fMyBPC / 2), active tension × (1 + 0.26 fMyBPC). The shipped `Land17.fv` and `Land17Atrial.fv` set the baselines 0.0031 and 0, where the output is unchanged.
+- Tomek and Courtemanche take a new runtime `fTnI_PKA` that scales the Ca_T50 of their dynamic troponin buffer by the same multiplier as Land17 (exactly 1 at the baseline 0.0031). The shipped `.ev` files set 0.0031; a missing key defaults to 0.0031, so older `.ev` files keep their behaviour.
+- `ParameterLoader::getRequiredParameterValue`, which throws on a missing key, and `ParameterLoader::getOptionalParameterValue`, which returns a given default.
 
 ### Changed
 - Corrected the statement in the manual that two solver classes are available, which no longer held once `ActiveStressEstimator` was added.
 - `docs/BUILD.md` and the CI PETSc image now recommend and use OpenBLAS (`--download-openblas`) instead of reference BLAS. Results are unaffected; the inverse problem is roughly 7x faster, pure mechanics roughly 2x, and EP-dominated runs largely unchanged.
 - `tools/python/VTK2tetgen.py` rewritten to be Python 3 compatible and importable: the CLI and conversion moved into `main()` under a `__main__` guard and the `vtk` import is deferred, so the geometry helpers can be imported without VTK. Mesh output is unchanged; `.bases` differs only in whitespace between the row index and the values.
+- Land17 parameters are now required: a `.fv` file with a missing or misspelt Land17 key stops `CellModelTest` with a message naming the key, instead of loading it silently as −1. Out-of-tree `.fv` files must contain every key, including `xi`, `Cd_init`, `HFM_Multiplier`, `fTnI_PKA` and `fMyBPC_PKA`. Other models keep the lenient loader.
 
 ### Fixed
 - Corrected the sign of the master-to-target gap vector in `CBContactHandling`. The gap was taken as `(ip - p).Norm()`, which discards the sign of the signed distance along the master normal, so the vector pointed the wrong way whenever the target lay on the negative-normal side. Only the estimator consumes this vector; the forward contact force computes its own distance and is unaffected.
 - `CBDataFromFile`'s default constructor left `startTime_` and `period_` uninitialized, which produced NaN sampled values on the default-constructed path used by `CBPointsCtrl`.
+- `Land17Atrial.fv` lacked several keys and misspelt `A_eff`, so its tension blew up (values around 1e23). It now holds the Land 2017 defaults with the JPhys 4-chamber atrial values (Gerach & Loewe 2024: Ca50 0.86, ξ 2, β0 0.7, β1 −1.2, Tref 160).
+- `GrandiEtAlAtrium.ev` lacked the IKr conductance `Gkr0` (0.035, Grandi 2011), which loaded as −1 and depolarised the cell beat by beat. It now rests between −80 and −70 mV.
+- ORd-Iso ignored `TnI_P_frac`. It now scales the dynamic troponin Ca_T50 with the Land17 multiplier, and the `kmtrpn` redeclarations that hid the outer variable are removed. The shipped `.ev` files keep `TnI_P_frac 0.0` (multiplier 0.9986), so their traces shift slightly (peak Ca_i −0.09%).
 
 ### Known Issues
 - The active-stress estimator is serial only and aborts if launched under `mpirun`.

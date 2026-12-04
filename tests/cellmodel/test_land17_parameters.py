@@ -3,6 +3,7 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 from helpers.compare import read_trace
 
@@ -55,3 +56,13 @@ def test_courtemanche_with_atrial_land17_gives_finite_tension(binary, cm_env, tm
     assert np.all(np.isfinite(ta)), "atrial Land17 tension must be finite"
     assert ta.max() > 1.0, "atrial twitch should develop tension (kPa)"
     assert ta.min() >= 0.0
+
+
+@pytest.mark.parametrize("key", ["fTnI_PKA", "fMyBPC_PKA"])
+def test_missing_pka_fraction_stops_the_run(binary, cm_env, tmp_path, key):
+    fv = _fv_without(DATA_DIR / "Land17.fv", key, tmp_path / f"Land17_no_{key}.fv")
+
+    proc, _ = _run_coupled(binary, cm_env, tmp_path, fv)
+
+    assert proc.returncode != 0, f"run without {key} should fail"
+    assert f"parameter '{key}' not found" in proc.stderr

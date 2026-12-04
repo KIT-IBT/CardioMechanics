@@ -46,10 +46,16 @@ ML_CalcType Land17::Calc(double tinc, ML_CalcType stretch, ML_CalcType velocity,
   double overlap  = 1.0 + v(VT_beta_0) * (lambda_m + std::min(0.87, lambda_m) - 1.87);
   double h        = std::max(0.0, overlap);
 
+  // effect of PKA phosphorylation as in the mechanics Land17 (https://doi.org/10.1101/2025.03.24.645031)
+  double fracTnIpo                = 0.0031;  // TnI_PKAp(baseline)/TnItot
+  double PKACaUnbindingMultiplier = 1.45 - 0.45 * (1.0 - v(VT_fTnI_PKA)) / (1.0 - fracTnIpo);
+  double PKAForceMultiplier       = 1.0 + v(VT_fMyBPC_PKA) * 0.26;
+  double PKAXBacceleration        = 1.0 + v(VT_fMyBPC_PKA) / 2.0;
+
   // unattached available xb = all - tm blocked - already prepowerstroke - already post-poststroke - no overlap
   double XU    = (1.0 - TmBlocked) - XW - XS;
-  double xb_ws = v(VT_k_ws) * XW;
-  double xb_uw = v(VT_k_uw) * XU;
+  double xb_ws = v(VT_k_ws) * XW * PKAXBacceleration;
+  double xb_uw = v(VT_k_uw) * XU * PKAXBacceleration;
   double xb_wu = v(VT_k_wu) * XW;
   double xb_su = v(VT_k_su) * XS;
 
@@ -69,7 +75,7 @@ ML_CalcType Land17::Calc(double tinc, ML_CalcType stretch, ML_CalcType velocity,
 
   XW += HT * diff_XW;
 
-  double ca50_     = (v(VT_ca50) + v(VT_beta_1) * (lambda_m - 1.0))
+  double ca50_     = (v(VT_ca50) * PKACaUnbindingMultiplier + v(VT_beta_1) * (lambda_m - 1.0))
     #ifdef HFM
     * v(VT_HFM_Multiplier)  // Change values for HF 0.6
     #endif  // ifdef HF
@@ -92,7 +98,7 @@ ML_CalcType Land17::Calc(double tinc, ML_CalcType stretch, ML_CalcType velocity,
   ZETAW += HT * diff_ZETAW;
 
   // Active and Total Force
-  Ta = h * (v(VT_Tref) / v(VT_dr)) * ((ZETAS + 1.0) * XS + ZETAW * XW);
+  Ta = PKAForceMultiplier * h * (v(VT_Tref) / v(VT_dr)) * ((ZETAS + 1.0) * XS + ZETAW * XW);
 
   // Minimal implementation of the passive cell model
   // Similar to a standard linear solid model. It is used for the viscoelastic response.

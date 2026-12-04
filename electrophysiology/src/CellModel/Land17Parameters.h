@@ -45,6 +45,8 @@ enum varType {
   VT_k,
   VT_eta_l,
   VT_eta_s,
+  VT_fTnI_PKA,
+  VT_fMyBPC_PKA,
 
   VT_k_ws,
   VT_k_uw,

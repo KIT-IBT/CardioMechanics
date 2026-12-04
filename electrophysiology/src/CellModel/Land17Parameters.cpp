@@ -53,6 +53,8 @@ void Land17Parameters::Init(const char *initFile) {
   P[VT_k].name           = "k";
   P[VT_eta_l].name       = "eta_l";
   P[VT_eta_s].name       = "eta_s";
+  P[VT_fTnI_PKA].name    = "fTnI_PKA";
+  P[VT_fMyBPC_PKA].name  = "fMyBPC_PKA";
 
   /// parameters for HFM by Bollen et al.
   #ifdef HFM

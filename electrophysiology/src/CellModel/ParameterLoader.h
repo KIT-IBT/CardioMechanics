@@ -35,6 +35,9 @@ class ParameterLoader {
   // Like getParameterValue, but throws if the parameter is not in the file.
   ML_CalcType getRequiredParameterValue(const char *desc);
 
+  // Like getParameterValue, but returns defaultValue silently if the parameter is not in the file.
+  ML_CalcType getOptionalParameterValue(const char *desc, ML_CalcType defaultValue);
+
   inline char *getOverlapString(void) {return cmvCurrentConfig.getOLString();}  // TODO (ew095): kann man prÃ¼fen, ob
 
   // cmvCurrentConfig hier eine gÃ¼ltige

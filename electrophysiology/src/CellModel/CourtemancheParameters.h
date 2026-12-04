@@ -203,6 +203,7 @@ enum varType {
   VT_Init_Ca_TRPN,
   VT_beta1,
   VT_Ca_T50,
+  VT_fTnI_PKA,
   VT_k_TRPN,
   VT_n_TRPN,
 #endif  // ifdef TRPN

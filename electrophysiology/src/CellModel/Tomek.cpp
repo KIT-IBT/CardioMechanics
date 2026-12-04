@@ -616,7 +616,9 @@ ML_CalcType Tomek::Calc(double tinc,  ML_CalcType V,  ML_CalcType i_external,  M
   double csqnmax = 10.0;
   double kmcsqn  = 0.8;
   #ifdef TRPN
-  const ML_CalcType Ca_T50 = (v(VT_Ca_T50) + v(VT_beta1) * (lambda_m - 1.0));
+  // TnI phosphorylation shifts Ca_T50 with the Land17/T-World multiplier (exactly 1 at 0.0031)
+  const ML_CalcType TnI_PKA_mult = 1.45 - 0.45 * (1.0 - v(VT_fTnI_PKA)) / (1.0 - 0.0031);
+  const ML_CalcType Ca_T50 = (v(VT_Ca_T50) * TnI_PKA_mult + v(VT_beta1) * (lambda_m - 1.0));
   const ML_CalcType dCaTRPN = v(VT_k_TRPN)*(pow(1000*Ca_i/Ca_T50, v(VT_n_TRPN))*(1.-Ca_TRPN)-Ca_TRPN);// needs muM with Land parameters
   Ca_TRPN += tinc * dCaTRPN;
   const ML_CalcType I_Trpn = trpnmax * dCaTRPN;

@@ -145,7 +145,9 @@ ML_CalcType Courtemanche::Calc(double tinc,  ML_CalcType V,  ML_CalcType i_exter
 #endif  // ifdef ISAC
 
 #ifdef TRPN
-  ML_CalcType Ca_T50    = v(VT_Ca_T50)+v(VT_beta1)*(std::min(1.2, stretch)-1.);
+  // TnI phosphorylation shifts Ca_T50 with the Land17/T-World multiplier (exactly 1 at 0.0031)
+  ML_CalcType TnI_PKA_mult = 1.45 - 0.45 * (1.0 - v(VT_fTnI_PKA)) / (1.0 - 0.0031);
+  ML_CalcType Ca_T50    = v(VT_Ca_T50)*TnI_PKA_mult+v(VT_beta1)*(std::min(1.2, stretch)-1.);
   ML_CalcType dCaTRPN   = v(VT_k_TRPN)*(pow(1000*Ca_i/Ca_T50, v(VT_n_TRPN))*(1.-Ca_TRPN)-Ca_TRPN);// needs muM with Land parameters
   Ca_TRPN += tinc*dCaTRPN;
 #endif // ifdef TRPN

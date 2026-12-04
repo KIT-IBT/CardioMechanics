@@ -1,6 +1,6 @@
 CELLMODEL*IBT*KA
 CourtemancheEtAl
-165
+166
 R 8.3143
 Tx 310
 F 96.4867
@@ -137,6 +137,7 @@ tau_j_mult 1
 tau_f_mult 1
 beta1 -1.2
 Ca_T50 0.86
+fTnI_PKA 0.0031
 k_TRPN 0.1
 n_TRPN 2
 ISAC_SWITCH 0

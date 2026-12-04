@@ -777,15 +777,15 @@ ML_CalcType OHaraRudyIso::Calc(double tinc,  ML_CalcType V,  ML_CalcType i_exter
   // PKA-P
   double kmtrpn  = 0.0005;
   const ML_CalcType phi_TRPN_PKA = v(VT_TnI_P_frac);
-  if (phi_TRPN_PKA == 0) {
-      double kmtrpn  = 0.0005;
-  } else {
-      double kmtrpn  = (1 - phi_TRPN_PKA) * kmtrpn_NP + phi_TRPN_PKA * kmtrpn_PKA;
+  if (phi_TRPN_PKA != 0) {
+      kmtrpn  = (1 - phi_TRPN_PKA) * kmtrpn_NP + phi_TRPN_PKA * kmtrpn_PKA;
   }
-    
-    
+
+
   #ifdef TRPN
-  const ML_CalcType Ca_T50 = (v(VT_Ca_T50) + v(VT_beta1) * (lambda_m - 1.0))
+  // TnI phosphorylation shifts Ca_T50 with the Land17/T-World multiplier (exactly 1 at 0.0031)
+  const ML_CalcType TnI_PKA_mult = 1.45 - 0.45 * (1.0 - phi_TRPN_PKA) / (1.0 - 0.0031);
+  const ML_CalcType Ca_T50 = (v(VT_Ca_T50) * TnI_PKA_mult + v(VT_beta1) * (lambda_m - 1.0))
     # ifdef HFM
     * v(VT_HFM_Multiplier)  // Change values for HF 0.6
     # endif  // ifdef HF

@@ -186,6 +186,7 @@ void CourtemancheParameters::Init(const char *initFile, ML_CalcType tinc) {
   P[VT_Init_Ca_TRPN].name = "Init_Ca_TRPN";
   P[VT_beta1].name        = "beta1";
   P[VT_Ca_T50].name       = "Ca_T50";
+  P[VT_fTnI_PKA].name     = "fTnI_PKA";
   P[VT_k_TRPN].name       = "k_TRPN";
   P[VT_n_TRPN].name       = "n_TRPN";
 #endif  // if TRPN
@@ -236,10 +237,19 @@ void CourtemancheParameters::Init(const char *initFile, ML_CalcType tinc) {
   P[VT_kupleak].readFromFile  = false;
   P[VT_dt_tr].readFromFile    = false;
 
+#ifdef TRPN
+  // fTnI_PKA was added after many .ev files were written; absent means baseline (multiplier exactly 1)
+  P[VT_fTnI_PKA].readFromFile = false;
+#endif  // ifdef TRPN
+
   ParameterLoader EPL(initFile, EMT_CourtemancheEtAl);
   for (int x = 0; x < vtLast; x++)
     if (P[x].readFromFile)
       P[x].value = EPL.getParameterValue(P[x].name.c_str(), P[x].readFromFile);
+
+#ifdef TRPN
+  P[VT_fTnI_PKA].value = EPL.getOptionalParameterValue("fTnI_PKA", 0.0031);
+#endif  // ifdef TRPN
 
   // End Initialization of the Parameters ...
 

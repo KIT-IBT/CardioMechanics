@@ -1,6 +1,6 @@
 CELLMODEL*IBT*KA
 GrandiEtAlAtrium
-151
+152
 stim_duration 0.005
 stim_amplitude 1.375
 R 8314.00
@@ -100,6 +100,7 @@ koff_csqn 65.0000
 kon_csqn 100.000
 gks_junc 0.00350000
 gks_sl 0.00350000
+Gkr0 0.0350000
 fcaCaMSL 0.00000
 fcaCaj 0.00000
 MaxSR 15.0000

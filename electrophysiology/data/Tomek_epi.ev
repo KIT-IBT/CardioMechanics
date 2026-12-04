@@ -1,6 +1,6 @@
 CELLMODEL*IBT*KA
 Tomek
-78
+79
 amplitude -53.0
 duration 0.001
 celltype 1.0
@@ -23,6 +23,7 @@ ICab_Multiplier 1.0
 IpCa_Multiplier 1.0
 beta1 -2.4
 Ca_T50 0.805
+fTnI_PKA 0.0031
 k_TRPN 0.1
 n_TRPN 2
 ISAC_SWITCH 0

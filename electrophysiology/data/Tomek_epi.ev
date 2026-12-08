@@ -10,7 +10,7 @@ K_o 5.0
 Cl_o 150.0
 INaF_Multiplier 1.0
 INaL_Multiplier 0.6
-Ito_Multiplier 4.0
+Ito_Multiplier 2.0
 PCa_Multiplier 1.2
 IKr_Multiplier 1.3
 IKs_Multiplier 1.4

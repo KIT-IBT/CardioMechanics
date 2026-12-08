@@ -61,6 +61,8 @@ enum varType {
   VT_INab_Multiplier,
   VT_ICab_Multiplier,
   VT_IpCa_Multiplier,
+  VT_Jup_Multiplier,
+  VT_CMDN_Multiplier,
 
   /// state variables
   VT_Init_Vm,

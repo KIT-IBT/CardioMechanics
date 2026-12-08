@@ -52,6 +52,8 @@ void TomekParameters::Init(const char *initFile, ML_CalcType tinc) {
   P[VT_INab_Multiplier].name  = "INab_Multiplier";
   P[VT_ICab_Multiplier].name  = "ICab_Multiplier";
   P[VT_IpCa_Multiplier].name  = "IpCa_Multiplier";
+  P[VT_Jup_Multiplier].name   = "Jup_Multiplier";
+  P[VT_CMDN_Multiplier].name  = "CMDN_Multiplier";
 
   /// state variables
   P[VT_Init_Vm].name             = "Init_Vm";
@@ -225,10 +227,16 @@ void TomekParameters::Init(const char *initFile, ML_CalcType tinc) {
   P[VT_fTnI_PKA].readFromFile = false;
 #endif  // ifdef TRPN
 
+  // Jup/CMDN multipliers were added for transmural hetero vectors; absent means 1
+  P[VT_Jup_Multiplier].readFromFile  = false;
+  P[VT_CMDN_Multiplier].readFromFile = false;
+
   ParameterLoader EPL(initFile, EMT_Tomek);
   for (int x = 0; x < vtLast; x++)
     if (P[x].readFromFile)
       P[x].value = EPL.getParameterValue(P[x].name.c_str(), P[x].readFromFile);
+  P[VT_Jup_Multiplier].value  = EPL.getOptionalParameterValue("Jup_Multiplier", 1.0);
+  P[VT_CMDN_Multiplier].value = EPL.getOptionalParameterValue("CMDN_Multiplier", 1.0);
 
 #ifdef TRPN
   P[VT_fTnI_PKA].value = EPL.getOptionalParameterValue("fTnI_PKA", 0.0031);

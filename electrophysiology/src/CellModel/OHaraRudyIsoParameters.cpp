@@ -51,6 +51,8 @@ void OHaraRudyIsoParameters::Init(const char *initFile, ML_CalcType tinc) {
   P[VT_INab_Multiplier].name  = "INab_Multiplier";
   P[VT_ICab_Multiplier].name  = "ICab_Multiplier";
   P[VT_IpCa_Multiplier].name  = "IpCa_Multiplier";
+  P[VT_Jup_Multiplier].name   = "Jup_Multiplier";
+  P[VT_CMDN_Multiplier].name  = "CMDN_Multiplier";
 
   /// state variables
   P[VT_Init_Vm].name             = "Init_Vm";
@@ -271,10 +273,16 @@ void OHaraRudyIsoParameters::Init(const char *initFile, ML_CalcType tinc) {
   P[VT_tau_h_LCaMK].readFromFile    = false;
   P[VT_RToverF].readFromFile        = false;
 
+  // Jup/CMDN multipliers were added for transmural hetero vectors; absent means 1
+  P[VT_Jup_Multiplier].readFromFile  = false;
+  P[VT_CMDN_Multiplier].readFromFile = false;
+
   ParameterLoader EPL(initFile, EMT_OHaraRudyIso);
   for (int x = 0; x < vtLast; x++)
     if (P[x].readFromFile)
       P[x].value = EPL.getParameterValue(P[x].name.c_str(), P[x].readFromFile);
+  P[VT_Jup_Multiplier].value  = EPL.getOptionalParameterValue("Jup_Multiplier", 1.0);
+  P[VT_CMDN_Multiplier].value = EPL.getOptionalParameterValue("CMDN_Multiplier", 1.0);
   Calculate();
   InitTable(tinc);
 #if KADEBUG
@@ -309,7 +317,7 @@ void OHaraRudyIsoParameters::Calculate() {
   P[VT_MgATP].value    = 9.8;
   P[VT_K_MgATP].value  = 1.698e-7;
   P[VT_beta_tau].value = 4.75;
-  P[VT_P_Ca].value     = P[VT_PCa_Multiplier].value * 0.0001;
+  P[VT_P_Ca].value     = 0.0001;  // PCa_Multiplier is applied at runtime in Calc (hetero vectors)
 
   /// cell geometry
   P[VT_v_cell].value =  1000.0 * 3.14 * P[VT_r].value * P[VT_r].value * P[VT_L].value;

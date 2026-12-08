@@ -289,7 +289,7 @@ ML_CalcType Tomek::Calc(double tinc,  ML_CalcType V,  ML_CalcType i_external,  M
   const ML_CalcType Psi_CaK_ss = ((1.*VFFoverRT*((gamma_K_ss*K_ss*exp((1.*VFoverRT))) - (gamma_K_o*v(VT_K_o))))/(exp((1.*VFoverRT)) - 1.));
 
   double PCa_b = 8.3757e-05;
-  const ML_CalcType PCa = v(VT_IpCa_Multiplier) * PCa_b;
+  const ML_CalcType PCa = v(VT_PCa_Multiplier) * PCa_b;
   const ML_CalcType PCaNa = (0.00125*PCa);
   const ML_CalcType PCaK = (3.574e-4*PCa);
   const ML_CalcType PCap = (1.1*PCa);
@@ -573,6 +573,8 @@ ML_CalcType Tomek::Calc(double tinc,  ML_CalcType V,  ML_CalcType i_external,  M
   /// J_up
   ML_CalcType J_up_NP   = (0.005425 * Ca_i) / (0.00092 + Ca_i);
   ML_CalcType J_up_CaMK = (2.75 * 0.005425 * Ca_i) / (0.00092 - 0.00017 + Ca_i);
+  J_up_NP   *= v(VT_Jup_Multiplier);
+  J_up_CaMK *= v(VT_Jup_Multiplier);
   if (v(VT_celltype) == 1.0) {
     J_up_NP   *= 1.3;
     J_up_CaMK *= 1.3;
@@ -602,7 +604,7 @@ ML_CalcType Tomek::Calc(double tinc,  ML_CalcType V,  ML_CalcType i_external,  M
   K_ss += tinc * dK_ss;
 
   /// Ca buffer constants
-  double cmdnmax = 0.05;
+  double cmdnmax = 0.05 * v(VT_CMDN_Multiplier);
   if (v(VT_celltype) == 1) {
     cmdnmax *= 1.3;
   }

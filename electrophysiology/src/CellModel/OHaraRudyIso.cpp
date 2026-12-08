@@ -393,22 +393,22 @@ ML_CalcType OHaraRudyIso::Calc(double tinc,  ML_CalcType V,  ML_CalcType i_exter
   const ML_CalcType phi_ICaL_PKAonly = phi_ICaL_PKA - phi_ICaL_both;
 
   // currents
-  I_CaL_NP = v(VT_P_Ca) * Psi_Ca * d * (f * (1.0 - n) + j_Ca * f_Ca * n);
-  I_CaL_CaMK = v(VT_P_Ca_CaMK) * Psi_Ca * d * (f_CaMK * (1.0 - n) + f_Ca_CaMK * n * j_Ca);
-  I_CaL_PKA = v(VT_P_Ca_PKA) * Psi_Ca * d_PKA * (f_PKA * (1.0 - n) + f_Ca_PKA * n * j_Ca);
-  I_CaL_both = v(VT_P_Ca_PKA) * Psi_Ca * d_PKA * (f_both * (1.0 - n) + f_Ca_both * n * j_Ca);
+  I_CaL_NP = v(VT_PCa_Multiplier) * v(VT_P_Ca) * Psi_Ca * d * (f * (1.0 - n) + j_Ca * f_Ca * n);
+  I_CaL_CaMK = v(VT_PCa_Multiplier) * v(VT_P_Ca_CaMK) * Psi_Ca * d * (f_CaMK * (1.0 - n) + f_Ca_CaMK * n * j_Ca);
+  I_CaL_PKA = v(VT_PCa_Multiplier) * v(VT_P_Ca_PKA) * Psi_Ca * d_PKA * (f_PKA * (1.0 - n) + f_Ca_PKA * n * j_Ca);
+  I_CaL_both = v(VT_PCa_Multiplier) * v(VT_P_Ca_PKA) * Psi_Ca * d_PKA * (f_both * (1.0 - n) + f_Ca_both * n * j_Ca);
   I_CaL = (1-phi_ICaL_CaMKonly-phi_ICaL_PKAonly-phi_ICaL_both)*I_CaL_NP + phi_ICaL_CaMKonly*I_CaL_CaMK + phi_ICaL_PKAonly*I_CaL_PKA + phi_ICaL_both*I_CaL_both;
 
-  I_CaNa_NP = v(VT_P_CaNa) * Psi_CaNa * d * (f * (1.0 - n) + f_Ca * n * j_Ca);
-  I_CaNa_CaMK = v(VT_P_CaNa_CaMK) * Psi_CaNa * d * (f_CaMK * (1.0 - n) + f_Ca_CaMK * n * j_Ca);
-  I_CaNa_PKA = v(VT_P_CaNa_PKA) * Psi_CaNa * d_PKA * (f_PKA * (1.0 - n) + f_Ca_PKA * n * j_Ca);
-  I_CaNa_both = v(VT_P_CaNa_PKA) * Psi_CaNa * d_PKA * (f_both * (1.0 - n) + f_Ca_both * n * j_Ca);
+  I_CaNa_NP = v(VT_PCa_Multiplier) * v(VT_P_CaNa) * Psi_CaNa * d * (f * (1.0 - n) + f_Ca * n * j_Ca);
+  I_CaNa_CaMK = v(VT_PCa_Multiplier) * v(VT_P_CaNa_CaMK) * Psi_CaNa * d * (f_CaMK * (1.0 - n) + f_Ca_CaMK * n * j_Ca);
+  I_CaNa_PKA = v(VT_PCa_Multiplier) * v(VT_P_CaNa_PKA) * Psi_CaNa * d_PKA * (f_PKA * (1.0 - n) + f_Ca_PKA * n * j_Ca);
+  I_CaNa_both = v(VT_PCa_Multiplier) * v(VT_P_CaNa_PKA) * Psi_CaNa * d_PKA * (f_both * (1.0 - n) + f_Ca_both * n * j_Ca);
   I_CaNa = (1-phi_ICaL_CaMKonly-phi_ICaL_PKAonly-phi_ICaL_both)*I_CaNa_NP + phi_ICaL_CaMKonly*I_CaNa_CaMK + phi_ICaL_PKAonly*I_CaNa_PKA + phi_ICaL_both*I_CaNa_both;
 
-  I_CaK_NP = v(VT_P_CaK) * Psi_CaK * d * (f * (1.0 - n) + f_Ca * n * j_Ca);
-  I_CaK_CaMK = v(VT_P_CaK_CaMK) * Psi_CaK * d * (f_CaMK * (1.0 - n) + f_Ca_CaMK * n * j_Ca);
-  I_CaK_PKA = v(VT_P_CaK_PKA) * Psi_CaK * d_PKA * (f_PKA * (1.0 - n) + f_Ca_PKA * n * j_Ca);
-  I_CaK_both = v(VT_P_CaK_PKA) * Psi_CaK * d_PKA * (f_both * (1.0 - n) + f_Ca_both * n * j_Ca);
+  I_CaK_NP = v(VT_PCa_Multiplier) * v(VT_P_CaK) * Psi_CaK * d * (f * (1.0 - n) + f_Ca * n * j_Ca);
+  I_CaK_CaMK = v(VT_PCa_Multiplier) * v(VT_P_CaK_CaMK) * Psi_CaK * d * (f_CaMK * (1.0 - n) + f_Ca_CaMK * n * j_Ca);
+  I_CaK_PKA = v(VT_PCa_Multiplier) * v(VT_P_CaK_PKA) * Psi_CaK * d_PKA * (f_PKA * (1.0 - n) + f_Ca_PKA * n * j_Ca);
+  I_CaK_both = v(VT_PCa_Multiplier) * v(VT_P_CaK_PKA) * Psi_CaK * d_PKA * (f_both * (1.0 - n) + f_Ca_both * n * j_Ca);
   I_CaK = (1-phi_ICaL_CaMKonly-phi_ICaL_PKAonly-phi_ICaL_both)*I_CaK_NP + phi_ICaL_CaMKonly*I_CaK_CaMK + phi_ICaL_PKAonly*I_CaK_PKA + phi_ICaL_both*I_CaK_both;
 
 
@@ -714,6 +714,10 @@ ML_CalcType OHaraRudyIso::Calc(double tinc,  ML_CalcType V,  ML_CalcType i_exter
   ML_CalcType J_up_PKA = (0.004375 * Ca_i) / (0.54 * 0.00092 + Ca_i);;
   ML_CalcType J_up_both = (1.0 + DJ_up_CaMK) * (0.004375 * Ca_i) / (0.54 * (0.00092 - DK_m_PLB) + Ca_i);;
     
+  J_up_NP   *= v(VT_Jup_Multiplier);
+  J_up_CaMK *= v(VT_Jup_Multiplier);
+  J_up_PKA  *= v(VT_Jup_Multiplier);
+  J_up_both *= v(VT_Jup_Multiplier);
   if (v(VT_celltype) == 1.0) {
     J_up_NP   *= 1.3;
     J_up_CaMK *= 1.3;
@@ -759,7 +763,7 @@ ML_CalcType OHaraRudyIso::Calc(double tinc,  ML_CalcType V,  ML_CalcType i_exter
   K_ss += tinc * dK_ss;
 
   /// Ca buffer constants
-  double cmdnmax = 0.05;
+  double cmdnmax = 0.05 * v(VT_CMDN_Multiplier);
   if (v(VT_celltype) == 1) {
     cmdnmax *= 1.3;
   }
